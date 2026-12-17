@@ -312,4 +312,11 @@ fimalgoritmo
 // Passa de n divisões para cerca de √n — com n = 1 000 000,
 // de um milhão de testes para mil.` },
   ],
+  references: [
+    'Forbellone, A. L. V., & Eberspächer, H. F. (2006). *Lógica de Programação: a construção de algoritmos e estruturas de dados* (3.ª ed.). Pearson.',
+    'Downey, A. B. (2024). *Think Python: How to Think Like a Computer Scientist* (3.ª ed.). O\'Reilly Media. Versão gratuita em [allendowney.github.io](https://allendowney.github.io/ThinkPython/)',
+    'Python Software Foundation. *More Control Flow Tools* (tutorial oficial do Python). [docs.python.org](https://docs.python.org/3/tutorial/controlflow.html)',
+    'Dijkstra, E. W. (1968). Go to statement considered harmful. *Communications of the ACM*, 11(3), 147–148. [doi:10.1145/362929.362947](https://doi.org/10.1145/362929.362947)',
+    'Böhm, C., & Jacopini, G. (1966). Flow diagrams, Turing machines and languages with only two formation rules. *Communications of the ACM*, 9(5), 366–371. [doi:10.1145/355592.365646](https://doi.org/10.1145/355592.365646)',
+  ],
 };

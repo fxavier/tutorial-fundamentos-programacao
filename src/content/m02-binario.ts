@@ -184,4 +184,10 @@ export const m02: Module = {
     { id: 'e2-6', difficulty: 3, kind: 'open', title: 'Complemento de dois', statement: 'Representa −100 em 8 bits com complemento de dois e mostra os três passos. Depois verifica que 100 + (−100) dá zero.', solution: 'Passo 1: 100 = `01100100`. Passo 2: inverter → `10011011`. Passo 3: somar 1 → `10011100`. Verificação: `01100100 + 10011100 = 1 00000000`; o nono bit é descartado e sobra `00000000` = 0. Confirma-se também pelos pesos: −128 + 16 + 8 + 4 = −100.' },
     { id: 'e2-7', difficulty: 3, kind: 'open', title: 'Máscara de sub-rede', statement: 'A máscara `255.255.255.192` escreve-se em binário como? Quantos endereços tem essa sub-rede e quantos são utilizáveis por máquinas?', hint: '192 = 128 + 64.', solution: '`11111111.11111111.11111111.11000000` — 26 bits a 1, ou seja, notação `/26`. Sobram 32 − 26 = 6 bits para máquinas, logo 2⁶ = 64 endereços. Retirando o endereço de rede e o de difusão (*broadcast*), ficam **62 endereços utilizáveis**.' },
   ],
+  references: [
+    'Petzold, C. (2022). *Code: The Hidden Language of Computer Hardware and Software* (2.ª ed.). Microsoft Press.',
+    'Bryant, R. E., & O\'Hallaron, D. R. (2015). *Computer Systems: A Programmer\'s Perspective* (3.ª ed.). Pearson.',
+    'Knuth, D. E. (1997). *The Art of Computer Programming, Vol. 2: Seminumerical Algorithms* (3.ª ed.). Addison-Wesley.',
+    'Patterson, D. A., & Hennessy, J. L. (2021). *Computer Organization and Design RISC-V Edition: The Hardware Software Interface* (2.ª ed.). Morgan Kaufmann.',
+  ],
 };

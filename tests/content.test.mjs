@@ -4,7 +4,7 @@ import { MODULES, TRACKS, GLOSSARY } from '../.tmp/content.mjs';
 import { WIDGET_IDS } from '../.tmp/widget-ids.mjs';
 
 test('todos os módulos têm estrutura completa', () => {
-  assert.equal(MODULES.length, 22);
+  assert.equal(MODULES.length, 23);
   for (const m of MODULES) {
     assert.ok(m.id && m.title && m.subtitle && m.icon, `módulo sem metadados: ${m.id}`);
     assert.ok(m.goals.length >= 3, `${m.id}: poucos objetivos`);
@@ -12,6 +12,16 @@ test('todos os módulos têm estrutura completa', () => {
     assert.ok(m.quiz.length >= 4, `${m.id}: poucas perguntas`);
     assert.ok(m.exercises.length >= 2, `${m.id}: poucos exercícios`);
     assert.ok(m.minutes > 0);
+  }
+});
+
+test('todos os módulos têm referências bibliográficas', () => {
+  for (const m of MODULES) {
+    assert.ok(m.references.length >= 3, `${m.id}: menos de 3 referências`);
+    assert.equal(new Set(m.references).size, m.references.length, `${m.id}: referências repetidas`);
+    for (const r of m.references) {
+      for (const [, url] of r.matchAll(/\]\(([^)]+)\)/g)) assert.match(url, /^https?:\/\//, `${m.id}: ligação inválida em "${r}"`);
+    }
   }
 });
 

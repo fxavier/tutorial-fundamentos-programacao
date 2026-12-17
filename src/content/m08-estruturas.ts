@@ -290,4 +290,10 @@ fimalgoritmo
 // ao último que abriu.` },
     { id: 'e8-5', difficulty: 3, kind: 'open', title: 'De O(n²) para O(n)', statement: 'Este código procura duplicados numa lista de 200 000 emails usando dois ciclos aninhados e demora vários minutos. Explica o custo atual e como reduzi-lo, indicando a nova complexidade e o compromisso.', hint: 'Que estrutura responde a "já vi este?" em tempo constante?', solution: 'Custo atual: para cada elemento compara-se com todos os seguintes — cerca de n²/2 = 2 × 10¹⁰ comparações, o que explica os minutos. Solução: percorrer a lista uma única vez mantendo um **conjunto** (*hash set*) dos emails já vistos; para cada email, se já estiver no conjunto é duplicado, senão acrescenta-se. Passa a n operações de custo médio O(1), ou seja **O(n)** — 200 000 operações em vez de 20 mil milhões, de minutos para milissegundos. O compromisso é memória: o conjunto ocupa espaço proporcional ao número de elementos distintos, tipicamente algumas dezenas de MB neste caso. É a troca clássica **tempo contra espaço**, e quase sempre vale a pena.' },
   ],
+  references: [
+    'Sedgewick, R., & Wayne, K. (2011). *Algorithms* (4.ª ed.). Addison-Wesley. Materiais em [algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/home/)',
+    'Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to Algorithms* (4.ª ed.). MIT Press.',
+    'Python Software Foundation. *Data Structures* (tutorial oficial do Python). [docs.python.org](https://docs.python.org/3/tutorial/datastructures.html)',
+    'VisuAlgo: estruturas de dados e algoritmos animados. [visualgo.net](https://visualgo.net/en)',
+  ],
 };

@@ -1484,4 +1484,12 @@ mvn clean          # apaga target/`,
       solution: '// 1. Modelar os dois estados como union fechado\nsealed interface Resposta permits Sucesso, Falha {\n    int codigo();\n}\n\nrecord Sucesso(int codigo, String corpo)  implements Resposta {}\nrecord Falha(int codigo, String mensagem) implements Resposta {}\n\n// 2. Processador usa streams e pattern matching\nString processar(List<Resposta> respostas) {\n    var corpos = respostas.stream()\n        .flatMap(r -> switch (r) {\n            case Sucesso(var _, var corpo) -> Stream.of(corpo);\n            case Falha f                   -> Stream.empty();\n        })\n        .toList();\n\n    return corpos.isEmpty() ? "vazio" : String.join(",", corpos);\n}\n\n**Decisões:**\n\n1. **Sealed interface + records em vez da classe nullable:** o antigo `Resposta` tinha `corpo` **e** `erro` como campos — nada impede ambos serem `null` ou ambos preenchidos. Com `Sucesso` e `Falha` separados, o tipo torna impossível um estado inválido.\n\n2. **Records em vez de classe com getters/setters:** 2 linhas em vez de 30, com igualdade por valor e imutabilidade de borla.\n\n3. **Pattern matching em vez de `if (teveSucesso())`:** o compilador verifica que trataste todos os casos. Amanhã, se acrescentares `Timeout` a `permits`, o compilador avisa em todos os sítios.\n\n4. **Stream.flatMap em vez do ciclo com `if` + `add`:** declarativo, sem variável mutável. Lê-se "para cada resposta, se for sucesso devolve o corpo, senão nada; junta tudo".\n\n5. **`toList()` em vez de `.collect(Collectors.toList())`:** desde Java 16 há atalho directo, e devolve uma lista imutável (mais segura).\n\nO resultado tem **metade das linhas, zero nulls e zero getters**. É mais seguro e lê-se melhor.',
     },
   ],
+  references: [
+    'Bloch, J. (2018). *Effective Java* (3.ª ed.). Addison-Wesley.',
+    'Urma, R.-G., Fusco, M., & Mycroft, A. (2018). *Modern Java in Action: Lambdas, Streams, Functional and Reactive Programming*. Manning.',
+    'Goetz, B., Peierls, T., Bloch, J., Bowbeer, J., Holmes, D., & Lea, D. (2006). *Java Concurrency in Practice*. Addison-Wesley.',
+    'Oracle. *The Java Language Specification, Java SE 25 Edition*. [docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se25/html/index.html)',
+    'OpenJDK. *JDK 25* (lista de JEPs da versão). [openjdk.org](https://openjdk.org/projects/jdk/25/)',
+    'Pressler, R., & Bateman, A. *JEP 444: Virtual Threads*. OpenJDK. [openjdk.org](https://openjdk.org/jeps/444)',
+  ],
 };
