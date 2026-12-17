@@ -19,8 +19,10 @@ import { m17 } from './m17-apis';
 import { m18 } from './m18-spring-boot';
 import { m19 } from './m19-kubernetes';
 import { m20 } from './m20-terraform';
+import { m21 } from './m21-concorrencia';
+import { m22 } from './m22-transacoes';
 
-export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20];
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22];
 
 export const TRACKS = [
   { id: 'hardware', name: 'Como a máquina funciona', modules: ['computador', 'binario', 'memoria', 'redes'], color: 'from-sky-500 to-cyan-500' },
@@ -30,6 +32,7 @@ export const TRACKS = [
   { id: 'devops', name: 'DevOps e colaboração', modules: ['docker', 'git-github'], color: 'from-indigo-500 to-blue-500' },
   { id: 'backend', name: 'APIs e backend em produção', modules: ['apis', 'spring-boot'], color: 'from-green-500 to-emerald-500' },
   { id: 'plataforma', name: 'Plataforma e infraestrutura', modules: ['kubernetes', 'terraform'], color: 'from-purple-500 to-pink-500' },
+  { id: 'concorrencia', name: 'Concorrência e transações', modules: ['concorrencia', 'transacoes'], color: 'from-amber-500 to-orange-500' },
 ];
 
 export function getModule(id: string): Module | undefined {
@@ -134,4 +137,30 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: 'Módulo (Terraform)', def: 'Grupo reutilizável de recursos com inputs (variáveis) e outputs. Qualquer diretório com `.tf` é um módulo; o root module é onde corres.', module: 'terraform' },
   { term: 'Drift', def: 'Divergência entre o state do Terraform e a realidade na cloud (alguém alterou algo à margem). Detetado com `terraform plan -refresh-only`.', module: 'terraform' },
   { term: 'IaC', def: '*Infrastructure as Code* — descrever infraestrutura em ficheiros versionados no git, aplicados via ferramentas (Terraform, Pulumi, CloudFormation).', module: 'terraform' },
+  { term: 'Concorrência', def: 'Ter várias tarefas em curso no mesmo período, alternando entre elas. Funciona mesmo com um só núcleo.', module: 'concorrencia' },
+  { term: 'Paralelismo', def: 'Executar várias tarefas no mesmo instante, em núcleos ou máquinas diferentes.', module: 'concorrencia' },
+  { term: 'Thread', def: 'Linha de execução dentro de um processo. Partilha a memória com as outras threads do mesmo processo.', module: 'concorrencia' },
+  { term: 'Processo', def: 'Programa em execução, com a sua própria memória isolada dos restantes.', module: 'concorrencia' },
+  { term: 'Context switch', def: 'Troca de contexto: o sistema operativo guarda os registos de uma thread e carrega os de outra para o núcleo continuar com ela.', module: 'concorrencia' },
+  { term: 'Escalonador (scheduler)', def: 'Parte do sistema operativo que decide que thread corre em cada núcleo e durante quanto tempo.', module: 'concorrencia' },
+  { term: 'Assíncrono', def: 'Estilo em que se lança uma operação e se continua a trabalhar; o resultado é tratado quando chegar.', module: 'concorrencia' },
+  { term: 'Event loop', def: 'Ciclo em que uma única thread vai executando as tarefas que ficam prontas. É a base do Node.js, dos browsers e do `asyncio`.', module: 'concorrencia' },
+  { term: 'Operação bloqueante', def: 'Chamada que deixa a thread parada até o resultado estar pronto.', module: 'concorrencia' },
+  { term: 'CPU bound', def: 'Tarefa cujo tempo é limitado pelo cálculo. Acelera-se com melhores algoritmos e paralelismo.', module: 'concorrencia' },
+  { term: 'I/O bound', def: 'Tarefa cujo tempo é limitado pela espera por rede, disco ou utilizador. Acelera-se com concorrência e menos idas e voltas.', module: 'concorrencia' },
+  { term: 'Condição de corrida', def: 'Erro em que o resultado depende da ordem, imprevisível, em que tarefas concorrentes acedem ao mesmo dado.', module: 'concorrencia' },
+  { term: 'Deadlock', def: 'Bloqueio mútuo: cada tarefa segura um recurso de que a outra precisa, e nenhuma avança.', module: 'concorrencia' },
+  { term: 'GIL', def: '*Global Interpreter Lock* — lock do CPython que só deixa uma thread executar código Python de cada vez.', module: 'concorrencia' },
+  { term: 'Autocommit', def: 'Modo em que cada instrução SQL é uma transação completa, confirmada de imediato se correr bem.', module: 'transacoes' },
+  { term: 'COMMIT / ROLLBACK', def: 'Confirmar todas as alterações de uma transação, ou desfazê-las todas.', module: 'transacoes' },
+  { term: 'Savepoint', def: 'Marca dentro de uma transação que permite desfazer só o que veio depois, sem perder o resto.', module: 'transacoes' },
+  { term: 'Nível de isolamento', def: 'Define que efeitos de transações concorrentes uma transação pode ver. Do mais fraco ao mais forte: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ e SERIALIZABLE.', module: 'transacoes' },
+  { term: 'Leitura suja', def: 'Ler dados que outra transação ainda não confirmou e que podem vir a ser desfeitos.', module: 'transacoes' },
+  { term: 'Leitura fantasma', def: 'Repetir a mesma pesquisa numa transação e obter linhas a mais ou a menos, por causa de outra transação.', module: 'transacoes' },
+  { term: 'Atualização perdida', def: 'Duas transações leem o mesmo valor e gravam por cima uma da outra; a primeira alteração desaparece.', module: 'transacoes' },
+  { term: 'Write skew', def: 'Duas transações leem os mesmos dados e escrevem em linhas diferentes, quebrando juntas uma regra que cada uma respeitava.', module: 'transacoes' },
+  { term: 'MVCC', def: '*Multi-Version Concurrency Control* — a base de dados guarda várias versões de cada linha, para que leituras e escritas não se bloqueiem.', module: 'transacoes' },
+  { term: 'WAL', def: '*Write-Ahead Log* — registo sequencial escrito em disco antes das tabelas. Garante a durabilidade e a recuperação após uma queda.', module: 'transacoes' },
+  { term: 'Bloqueio otimista', def: 'Gravar só se a versão da linha for a mesma que foi lida; se não for, houve conflito e repete-se ou avisa-se.', module: 'transacoes' },
+  { term: 'Bloqueio pessimista', def: 'Trancar as linhas antes de decidir, normalmente com `SELECT ... FOR UPDATE`, fazendo esperar as outras transações.', module: 'transacoes' },
 ];

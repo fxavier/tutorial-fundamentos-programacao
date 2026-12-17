@@ -1,6 +1,6 @@
 # Fundamentos de Informática e Programação
 
-Tutorial interativo, em português, que vai do transístor ao algoritmo. Doze módulos com
+Tutorial interativo, em português, que vai do transístor ao algoritmo. Vinte e dois módulos com
 ferramentas interativas, quizzes com explicação e exercícios resolvidos — pensado para
 quem está a começar em programação e quer perceber o que acontece por baixo do código.
 
@@ -42,6 +42,16 @@ por isso funciona também a partir de um subdiretório ou do sistema de ficheiro
 | 10 | Paradigmas e boas práticas | POO, funcional, código limpo, depuração, testes |
 | 11 | Terminal, ficheiros e Git | Caminhos, linha de comandos, controlo de versões, ambiente de trabalho |
 | 12 | Próximos passos | Plano de estudo, projetos, recursos, hábitos |
+| 13 | Java 25 | Sintaxe moderna, POO, records, streams, virtual threads |
+| 14 | Bases de dados | Modelo relacional, SQL, índices, PostgreSQL |
+| 15 | Docker | Imagens, containers, volumes, Compose |
+| 16 | Git e GitHub | Branches, merge, rebase, pull requests, Actions |
+| 17 | APIs | REST, GraphQL, gRPC, autenticação, OpenAPI |
+| 18 | Spring Boot | API completa em Java, dados, testes, observabilidade |
+| 19 | Kubernetes | Pods, Deployments, Services, Ingress, Helm |
+| 20 | Terraform | Infraestrutura como código, state, módulos |
+| 21 | Processadores, concorrência e paralelismo | Pipeline e cache, threads, context switching, síncrono/assíncrono, bloqueante/não bloqueante, CPU e I/O bound |
+| 22 | Transações, ACID e níveis de isolamento | ACID, commit, rollback, autocommit, níveis de isolamento |
 
 ## Ferramentas interativas
 
