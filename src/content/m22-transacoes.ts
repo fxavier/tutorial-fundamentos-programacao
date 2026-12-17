@@ -766,4 +766,14 @@ def com_repeticao(conn, trabalho, tentativas=5):
       solution: '**Preparação**\n\nCREATE TABLE contas (id INT PRIMARY KEY, saldo INT);\nINSERT INTO contas VALUES (1, 100);\n\n**READ COMMITTED**\n\nA: BEGIN;\nA: SELECT saldo FROM contas WHERE id = 1;   -- 100\nB: UPDATE contas SET saldo = 50 WHERE id = 1;\nA: SELECT saldo FROM contas WHERE id = 1;   -- 50: a leitura mudou\nA: COMMIT;\n\n**REPEATABLE READ** (repõe primeiro o saldo em 100)\n\nA: BEGIN ISOLATION LEVEL REPEATABLE READ;\nA: SELECT saldo FROM contas WHERE id = 1;   -- 100\nB: UPDATE contas SET saldo = 50 WHERE id = 1;\nA: SELECT saldo FROM contas WHERE id = 1;   -- 100: a fotografia mantém-se\nA: UPDATE contas SET saldo = saldo - 10 WHERE id = 1;\n   -- ERROR: could not serialize access due to concurrent update\nA: ROLLBACK;\n\nA fotografia nasce na primeira consulta da transação, não no `BEGIN`. Se B alterar a linha antes do primeiro `SELECT` de A, A já vê 50.',
     },
   ],
+  references: [
+    'Gray, J., & Reuter, A. (1993). *Transaction Processing: Concepts and Techniques*. Morgan Kaufmann.',
+    'Haerder, T., & Reuter, A. (1983). Principles of transaction-oriented database recovery. *ACM Computing Surveys*, 15(4), 287–317. [doi:10.1145/289.291](https://doi.org/10.1145/289.291)',
+    'Berenson, H., Bernstein, P., Gray, J., Melton, J., O\'Neil, E., & O\'Neil, P. (1995). A critique of ANSI SQL isolation levels. In *Proceedings of ACM SIGMOD \'95* (pp. 1–10). [doi:10.1145/223784.223785](https://doi.org/10.1145/223784.223785)',
+    'Kleppmann, M. (2017). *Designing Data-Intensive Applications*. O\'Reilly Media.',
+    'The PostgreSQL Global Development Group. *Concurrency Control* e *Transaction Isolation*. [postgresql.org](https://www.postgresql.org/docs/current/transaction-iso.html)',
+    'The PostgreSQL Global Development Group. *Write-Ahead Logging (WAL)*. [postgresql.org](https://www.postgresql.org/docs/current/wal-intro.html)',
+    'Oracle. *MySQL 8.4 Reference Manual: Transaction Isolation Levels*. [dev.mysql.com](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)',
+    'SQLite. *Isolation In SQLite*. [sqlite.org](https://www.sqlite.org/isolation.html)',
+  ],
 };

@@ -215,4 +215,10 @@ inicio
 fimalgoritmo` },
     { id: 'e9-5', difficulty: 3, kind: 'open', title: 'Diagnóstico de desempenho', statement: 'Um relatório demorava 3 segundos com 1 000 clientes e demora 5 minutos com 10 000. Que complexidade sugere este comportamento? Que hipóteses investigarias primeiro?', hint: 'Compara o crescimento do tempo com o crescimento de n.', solution: 'n cresceu 10×; o tempo cresceu 100× (3 s → 300 s). Isso é a assinatura de **O(n²)**. Hipóteses a investigar, por ordem: (1) dois ciclos aninhados sobre a lista de clientes, tipicamente uma pesquisa linear dentro de um ciclo — substituir por mapa; (2) o problema N+1 de acesso a dados: uma consulta à base de dados por cada cliente dentro do ciclo, que dá n consultas em vez de uma com junção; (3) concatenação de strings dentro do ciclo, que em algumas linguagens copia a string inteira a cada volta. Um profiler distingue as três em minutos. Vale a pena confirmar a hipótese medindo com 2 000 e 4 000 clientes: se o tempo quadruplicar de cada vez, é mesmo quadrático.' },
   ],
+  references: [
+    'Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to Algorithms* (4.ª ed.). MIT Press.',
+    'Sedgewick, R., & Wayne, K. (2011). *Algorithms* (4.ª ed.). Addison-Wesley. Materiais em [algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/home/)',
+    'Skiena, S. S. (2020). *The Algorithm Design Manual* (3.ª ed.). Springer.',
+    'Knuth, D. E. (1998). *The Art of Computer Programming, Vol. 3: Sorting and Searching* (2.ª ed.). Addison-Wesley.',
+  ],
 };

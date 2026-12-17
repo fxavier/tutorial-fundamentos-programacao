@@ -64,6 +64,10 @@ export function ModulePage() {
                 <span className="size-1.5 shrink-0 rounded-full bg-current opacity-25" />
                 Quiz ({mod.quiz.length}) e exercícios ({mod.exercises.length})
               </li>
+              <li className="flex items-center gap-2 text-muted">
+                <span className="size-1.5 shrink-0 rounded-full bg-current opacity-25" />
+                <a href="#referencias" className="hover:text-brand-600 dark:hover:text-brand-400">Referências bibliográficas</a>
+              </li>
             </ol>
           </nav>
         </div>
@@ -94,6 +98,11 @@ export function ModulePage() {
 
       <Quiz moduleId={mod.id} questions={mod.quiz} />
       <Exercises items={mod.exercises} />
+
+      <section id="referencias" className="mt-10 scroll-mt-20">
+        <h2 className="text-xl font-bold">Referências bibliográficas</h2>
+        <BlockView block={{ type: 'list', items: mod.references }} />
+      </section>
 
       <nav className="mt-12 flex flex-wrap gap-3 border-t border-soft pt-6">
         {prev && (

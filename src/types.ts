@@ -72,6 +72,8 @@ export interface Module {
   sections: Section[];
   quiz: Question[];
   exercises: Exercise[];
+  /** Referências bibliográficas. Aceitam a mesma formatação que os outros textos (itálico, ligações). */
+  references: string[];
 }
 
 export interface GlossaryEntry {

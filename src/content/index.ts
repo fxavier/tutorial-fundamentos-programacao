@@ -21,8 +21,9 @@ import { m19 } from './m19-kubernetes';
 import { m20 } from './m20-terraform';
 import { m21 } from './m21-concorrencia';
 import { m22 } from './m22-transacoes';
+import { m23 } from './m23-escalabilidade';
 
-export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22];
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23];
 
 export const TRACKS = [
   { id: 'hardware', name: 'Como a máquina funciona', modules: ['computador', 'binario', 'memoria', 'redes'], color: 'from-sky-500 to-cyan-500' },
@@ -32,7 +33,7 @@ export const TRACKS = [
   { id: 'devops', name: 'DevOps e colaboração', modules: ['docker', 'git-github'], color: 'from-indigo-500 to-blue-500' },
   { id: 'backend', name: 'APIs e backend em produção', modules: ['apis', 'spring-boot'], color: 'from-green-500 to-emerald-500' },
   { id: 'plataforma', name: 'Plataforma e infraestrutura', modules: ['kubernetes', 'terraform'], color: 'from-purple-500 to-pink-500' },
-  { id: 'concorrencia', name: 'Concorrência e transações', modules: ['concorrencia', 'transacoes'], color: 'from-amber-500 to-orange-500' },
+  { id: 'concorrencia', name: 'Concorrência, transações e escala', modules: ['concorrencia', 'transacoes', 'escalabilidade'], color: 'from-amber-500 to-orange-500' },
 ];
 
 export function getModule(id: string): Module | undefined {
@@ -163,4 +164,16 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: 'WAL', def: '*Write-Ahead Log* — registo sequencial escrito em disco antes das tabelas. Garante a durabilidade e a recuperação após uma queda.', module: 'transacoes' },
   { term: 'Bloqueio otimista', def: 'Gravar só se a versão da linha for a mesma que foi lida; se não for, houve conflito e repete-se ou avisa-se.', module: 'transacoes' },
   { term: 'Bloqueio pessimista', def: 'Trancar as linhas antes de decidir, normalmente com `SELECT ... FOR UPDATE`, fazendo esperar as outras transações.', module: 'transacoes' },
+  { term: 'Escalabilidade vertical', def: 'Aumentar a capacidade de uma máquina: mais CPU, memória ou disco. Simples, mas com limite e sem redundância.', module: 'escalabilidade' },
+  { term: 'Escalabilidade horizontal', def: 'Aumentar a capacidade acrescentando máquinas ou instâncias iguais, com um load balancer à frente.', module: 'escalabilidade' },
+  { term: 'Elasticidade', def: 'Capacidade de um sistema acompanhar a procura, crescendo e encolhendo automaticamente.', module: 'escalabilidade' },
+  { term: 'Autoscaling', def: 'Mecanismo que ajusta o número de instâncias a partir de uma métrica, de um horário ou de uma previsão.', module: 'escalabilidade' },
+  { term: 'Stateless', def: 'Aplicação que não guarda estado local entre pedidos: qualquer instância pode atender qualquer pedido.', module: 'escalabilidade' },
+  { term: 'Load balancer', def: 'Componente que recebe o tráfego num endereço único e o reparte por várias instâncias, retirando as que falham.', module: 'escalabilidade' },
+  { term: 'Load balancer de camada 4', def: 'Balanceador que decide com base em IP, porta e protocolo, uma vez por ligação, sem ler o conteúdo.', module: 'escalabilidade' },
+  { term: 'Load balancer de camada 7', def: 'Balanceador que lê o HTTP e decide a cada pedido, por caminho, domínio, cabeçalho ou cookie.', module: 'escalabilidade' },
+  { term: 'Round robin', def: 'Algoritmo de balanceamento que entrega os pedidos a cada servidor à vez.', module: 'escalabilidade' },
+  { term: 'Least connections', def: 'Algoritmo de balanceamento que escolhe o servidor com menos pedidos em curso.', module: 'escalabilidade' },
+  { term: 'Hashing consistente', def: 'Técnica que distribui chaves por servidores de forma a que, ao mudar o número de servidores, só uma pequena parte mude de sítio.', module: 'escalabilidade' },
+  { term: 'Health check', def: 'Verificação periódica que o load balancer faz a cada instância, para retirar as que não respondem.', module: 'escalabilidade' },
 ];

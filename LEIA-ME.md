@@ -1,6 +1,6 @@
 # Fundamentos de Informática e Programação
 
-Tutorial interativo, em português, que vai do transístor ao algoritmo. Vinte e dois módulos com
+Tutorial interativo, em português, que vai do transístor ao algoritmo. Vinte e três módulos com
 ferramentas interativas, quizzes com explicação e exercícios resolvidos — pensado para
 quem está a começar em programação e quer perceber o que acontece por baixo do código.
 
@@ -52,6 +52,7 @@ por isso funciona também a partir de um subdiretório ou do sistema de ficheiro
 | 20 | Terraform | Infraestrutura como código, state, módulos |
 | 21 | Processadores, concorrência e paralelismo | Pipeline e cache, threads, context switching, síncrono/assíncrono, bloqueante/não bloqueante, CPU e I/O bound |
 | 22 | Transações, ACID e níveis de isolamento | ACID, commit, rollback, autocommit, níveis de isolamento |
+| 23 | Escalabilidade e balanceamento de carga | Vertical e horizontal, elasticidade, autoscaling, load balancers de camada 4 e 7, algoritmos |
 
 ## Ferramentas interativas
 
@@ -83,6 +84,8 @@ src/
   pages/        início, módulo, ferramentas, glossário, progresso
 tests/          testes em Node (node:test), sem dependências extra
 ```
+
+Cada módulo termina com as suas referências bibliográficas (campo `references`).
 
 O conteúdo está separado da apresentação: para acrescentar um módulo, cria um ficheiro em
 `src/content/`, exporta um objeto `Module` e regista-o em `src/content/index.ts`. Os testes

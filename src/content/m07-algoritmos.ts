@@ -256,4 +256,10 @@ inicio
 fimalgoritmo` },
     { id: 'e7-5', difficulty: 3, kind: 'open', title: 'Decomposição', statement: 'Um sistema tem de: ler um ficheiro de vendas, validar cada linha, converter moedas, calcular totais por vendedor e produzir um relatório em PDF. Propõe uma decomposição em funções, indicando o que cada uma recebe e devolve, e justifica as fronteiras que escolheste.', solution: 'Uma decomposição possível: `lerVendas(caminho) → lista de linhas em bruto`; `validarLinha(linha) → resultado com venda válida ou erro`; `converterMoeda(valor, moedaOrigem, taxa) → valor em moeda base`; `agruparPorVendedor(vendas) → mapa vendedor → total`; `gerarRelatorio(mapa) → estrutura do relatório`; `exportarPdf(relatorio, caminho) → ficheiro`. As fronteiras seguem dois critérios: (1) cada função tem uma única responsabilidade e um nome que a descreve sem "e"; (2) as funções de cálculo são puras — recebem dados e devolvem dados, sem tocar em ficheiros — o que as torna testáveis sem infraestrutura. A leitura e a escrita, que dependem do sistema de ficheiros, ficam isoladas nas pontas. Este padrão, de manter o núcleo puro e a E/S nas extremidades, é o que torna um sistema fácil de testar.' },
   ],
+  references: [
+    'Forbellone, A. L. V., & Eberspächer, H. F. (2006). *Lógica de Programação: a construção de algoritmos e estruturas de dados* (3.ª ed.). Pearson.',
+    'Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to Algorithms* (4.ª ed.). MIT Press.',
+    'Bhargava, A. Y. (2024). *Grokking Algorithms* (2.ª ed.). Manning.',
+    'Skiena, S. S. (2020). *The Algorithm Design Manual* (3.ª ed.). Springer.',
+  ],
 };
